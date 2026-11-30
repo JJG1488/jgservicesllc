@@ -1,37 +1,48 @@
 import type { Project } from "@/types";
 
 /**
- * Real, current portfolio. Order matters: the home bento reads `size`
- * in this sequence — ["lg", "", "", "wide", "", ""].
+ * Real, current portfolio, flagships first. The first three are the home
+ * page's pinned-phone chapters (case-study copy lives in src/data/flagships.ts,
+ * linked by `projectId`); the rest feed the home "more work" strip.
  *
- * `status` drives the admin Projects badge. All six ship a working live URL,
- * so they're "Live"; change an entry to "In progress" or "Maintenance" here
- * when that changes.
+ * `status` drives the admin Projects badge. Change an entry to "In progress"
+ * or "Maintenance" here when its live URL stops loading.
  */
 export const projects: Project[] = [
   {
-    id: "brandforge-ai",
-    title: "BrandForge AI",
+    id: "samgov-hunter",
+    title: "SAM.gov Hunter",
     category: "SaaS",
     description:
-      "An AI-powered recommendation engine for instant branding and logo creation — logos and voice in under a minute.",
-    image: "/images/brandforgeai.png",
-    tags: ["Next.js", "Stripe", "Tailwind CSS"],
-    liveUrl: "https://brandforgeai.pro",
+      "A subscription platform for federal contractors: live opportunity search, match scoring, AI solicitation analysis and proposal drafting.",
+    image: "/images/samgov.jpg",
+    tags: ["Next.js", "Supabase", "Stripe"],
+    liveUrl: "https://samgov-hunter.com",
     featured: true,
-    size: "lg",
     status: "Live",
   },
   {
-    id: "greencare-professionals",
-    title: "Greencare Professionals",
-    category: "Marketplace",
+    id: "candace-calloway",
+    title: "Candace Calloway for State Rep",
+    category: "Campaign",
     description:
-      "A lawncare platform that connects lawn-care professionals with local clients.",
-    image: null,
-    tags: ["Next.js", "Vercel", "TypeScript"],
-    liveUrl: "https://greencareprofessionals.com",
-    size: "",
+      "The campaign site for a Michigan House District 5 candidate: photo-collage hero, issue pages and an always-on donate button.",
+    image: "/images/calloway.jpg",
+    tags: ["Next.js", "Supabase", "Framer Motion"],
+    liveUrl: "https://votecandacecalloway.com",
+    featured: true,
+    status: "Live",
+  },
+  {
+    id: "islandview-association",
+    title: "IslandView Association",
+    category: "Community",
+    description:
+      "The official hub for Detroit's IslandView neighborhood: membership sign-up, donations and a mission page in an aubergine-and-gold identity.",
+    image: "/images/islandview.jpg",
+    tags: ["Next.js", "PostgreSQL", "Zeffy"],
+    liveUrl: "https://islandviewassociation.com",
+    featured: true,
     status: "Live",
   },
   {
@@ -43,7 +54,6 @@ export const projects: Project[] = [
     image: "/images/nextjscomponent.png",
     tags: ["JavaScript", "Framer Motion", "Tailwind CSS"],
     liveUrl: "https://nextjs-premium-components-template.vercel.app",
-    size: "",
     status: "Live",
   },
   {
@@ -55,7 +65,6 @@ export const projects: Project[] = [
     image: "/images/a_and_m_construction.png",
     tags: ["Next.js", "Node.js", "Tailwind CSS"],
     liveUrl: "https://a-and-m-construction-tw21.vercel.app/",
-    size: "wide",
     status: "Live",
   },
   {
@@ -67,19 +76,6 @@ export const projects: Project[] = [
     image: "/images/cornerstone.png",
     tags: ["Next.js", "Node.js", "Tailwind"],
     liveUrl: "https://conerstone-plumbing.vercel.app",
-    size: "",
-    status: "Live",
-  },
-  {
-    id: "a-family-venture-express",
-    title: "A Family Venture Express",
-    category: "Logistics",
-    description:
-      "Shipping and logistics company website with service pages and quote capture.",
-    image: "/images/A_FAMILY_VENTURE.png",
-    tags: ["Next.js", "JavaScript", "UI/UX"],
-    liveUrl: "https://www.afamilyventureexpress.com/",
-    size: "",
     status: "Live",
   },
 ];

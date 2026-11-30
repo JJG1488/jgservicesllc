@@ -6,7 +6,7 @@ import { Icon } from "@/components/ui/icons";
    fed by the shared home data layer. */
 export function WhySection() {
   return (
-    <section className="section">
+    <section className="section" id="why">
       <div className="wrap">
         <Reveal className="sec-head center">
           <span className="kicker flex justify-center">Why JG Services</span>

@@ -1,64 +1,53 @@
-import { Fragment } from "react";
 import Link from "next/link";
-import { Reveal } from "@/components/ui/reveal";
 import { Icon } from "@/components/ui/icons";
-import { trust } from "@/data/home";
-import { BuildTerminal } from "./build-terminal";
+import { flagships } from "@/data/flagships";
+import { PhoneFrame } from "./phone-frame";
 
-/* Split hero: copy + CTAs on the left, animated build terminal on the
-   right, with the photographic banner fading in behind everything. */
+/* Hero: the three flagship phones fan out behind an oversized condensed
+   headline, so the work is the first thing a phone visitor sees. The center
+   phone is SAM.gov Hunter (LCP image, priority). */
 export function Hero() {
+  const [sam, calloway, islandview] = flagships;
+  const fan = [
+    { f: calloway, cls: "p1" },
+    { f: sam, cls: "p2" },
+    { f: islandview, cls: "p3" },
+  ];
+
   return (
-    <header id="top" className="hero">
-      <div className="hero-banner" aria-hidden="true" />
-      <div className="wrap hero-grid">
-        <div className="hero-copy">
-          <Reveal>
-            <span className="kicker">
-              <span className="eyebrow-dot" />
-              JG Services LLC · Web Development
-            </span>
-          </Reveal>
-          <Reveal delay={80}>
-            <h1 className="display hero-title">
-              We turn everyday ideas into <span className="grad-text">digital reality</span>.
-            </h1>
-          </Reveal>
-          <Reveal delay={160}>
-            <p className="hero-sub">
-              Custom web applications and high-performance websites — engineered by a developer
-              who answers the phone, ships every week, and hands you code you actually own.
-            </p>
-          </Reveal>
-          <Reveal delay={240}>
-            <div className="hero-cta">
-              <Link href="/#contact" className="btn btn-primary">
-                Start your project <Icon name="arrow" size={18} className="arrow" />
-              </Link>
-              <Link href="/#work" className="btn btn-ghost">
-                See the work
-              </Link>
-            </div>
-          </Reveal>
-          <Reveal delay={320}>
-            <div className="trust-row">
-              {trust.map((t, i) => (
-                <Fragment key={t.label}>
-                  {i > 0 && <span className="trust-sep" />}
-                  <div className="trust-item">
-                    <b>{t.value}</b> {t.label}
-                  </div>
-                </Fragment>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-        <div className="hero-side">
-          <Reveal delay={200}>
-            <BuildTerminal />
-          </Reveal>
+    <section className="hx-hero" aria-labelledby="hero-title">
+      <div className="hx-fan" aria-hidden="true">
+        {fan.map(({ f, cls }) => (
+          <PhoneFrame
+            key={f.id}
+            className={cls}
+            screens={[f.screens[0]]}
+            sizes="(min-width: 1024px) 262px, 158px"
+            priority={cls === "p2"}
+            decorative
+          />
+        ))}
+      </div>
+
+      <div className="wrap hx-hero-copy">
+        <h1 id="hero-title" className="display hx-h1">
+          Sites that <span className="hx-stroke">move</span>{" "}
+          <span className="grad-text">people.</span>
+        </h1>
+        <p className="hx-lede">
+          Custom websites and web apps from Michigan. Recent builds: a federal-contracting
+          platform, a state house campaign, and a Detroit neighborhood hub.
+        </p>
+        <div className="hx-ctas" id="hero-ctas">
+          <Link href="/intake" className="btn btn-primary hx-btn">
+            Start a project
+          </Link>
+          <Link href="/schedule" className="btn btn-ghost hx-btn">
+            <Icon name="calendar" size={18} />
+            Book a call
+          </Link>
         </div>
       </div>
-    </header>
+    </section>
   );
 }

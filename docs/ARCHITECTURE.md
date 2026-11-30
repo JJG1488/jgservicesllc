@@ -10,7 +10,7 @@ Tailwind CSS 4, framer-motion 12, deployed on Vercel.
 src/app/design-system.css   Tokens + core component classes (port of prototype styles.css)
 src/app/pages.css           Page-level component classes  (port of prototype pages.css)
 src/app/globals.css         Tailwind import + @theme token mapping + base styles
-src/lib/fonts.ts            Playfair Display / Sora / JetBrains Mono / Ephesis (next/font)
+src/lib/fonts.ts            Bricolage Grotesque (display + UI) / JetBrains Mono / Ephesis (contract signature only)
 site.config.ts              Single source of truth: nav, footer, company info
 src/types/index.ts          Shared domain types
 src/data/*.ts               Typed content (services, projects, process, faq, home, tech)
@@ -64,7 +64,7 @@ unchanged — route groups are filesystem-only.
   no layout thrash).
 
 ### 5. Fallbacks / resilience
-- Missing project imagery (e.g. Greencare) degrades to a labeled gradient
+- Missing project imagery (`image: null`) degrades to a labeled gradient
   placeholder tile, never a broken `<img>`.
 - Reveals render final state when JS/IO is unavailable or motion is reduced — no
   permanently hidden content.

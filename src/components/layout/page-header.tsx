@@ -9,7 +9,7 @@ interface PageHeaderProps {
   lead?: string;
 }
 
-/* Sub-page header: breadcrumb, kicker, Playfair title (with optional
+/* Sub-page header: breadcrumb, kicker, display title (with optional
    gradient accent span), and a lead paragraph. */
 export function PageHeader({ breadcrumb, kicker, title, titleAccent, lead }: PageHeaderProps) {
   return (

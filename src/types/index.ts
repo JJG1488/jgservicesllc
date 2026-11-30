@@ -54,13 +54,11 @@ export interface Project {
   title: string;
   category: string;
   description: string;
-  /** Path under /public (e.g. "/images/brandforgeai.png"), or null when no shot exists (use gradient placeholder). */
+  /** Path under /public (e.g. "/images/samgov.jpg"), or null when no shot exists (use gradient placeholder). */
   image: string | null;
   tags: string[];
   liveUrl: string;
   featured?: boolean;
-  /** Home bento sizing: "lg" (2x2), "wide" (2x1), or "" (1x1). */
-  size?: "lg" | "wide" | "";
   /** Delivery status for the admin Projects view. Defaults to "Live". */
   status?: ProjectStatus;
 }
@@ -104,12 +102,10 @@ export interface TechItem {
   category?: string;
 }
 
+/** Home "by the numbers" band: a short figure plus a plain-language label. */
 export interface HomeStat {
-  value: number;
-  prefix?: string;
-  suffix?: string;
+  value: string;
   label: string;
-  decimals?: number;
 }
 
 export interface WhyItem {
@@ -118,15 +114,50 @@ export interface WhyItem {
   desc: string;
 }
 
+/** A factual trust signal (no invented testimonials). Icon maps to @/components/ui/icons. */
 export interface TrustItem {
-  value: string;
-  label: string;
+  icon: string;
+  title: string;
+  desc: string;
 }
 
-export interface Testimonial {
-  quote: string;
+/** One phone screenshot used inside a flagship chapter. */
+export interface FlagshipScreen {
+  /** Path under /public, a 780x1688 mobile capture of the live site. */
+  src: string;
+  alt: string;
+}
+
+/**
+ * A flagship case study on the home page ("Device Stack" chapters).
+ * Each chapter pins a phone showing two real screens of the live site and
+ * recolors the page to the client's own palette while it is on screen.
+ * The palette values are the CLIENT's brand colors (data, not JG styling).
+ */
+export interface Flagship {
+  id: string;
+  /** Matches a Project id in src/data/projects.ts. */
+  projectId: string;
   name: string;
-  role: string;
+  /** Short word set as giant outline type behind the pinned phone. */
+  ghost: string;
+  kind: string;
+  problem: string;
+  /** Heading over `built`. Defaults to "What I built"; use "What we built" for co-built sites. */
+  builtLabel?: string;
+  built: string;
+  chips: string[];
+  stat: { value: string; label: string };
+  liveUrl: string;
+  /** Display host, e.g. "samgov-hunter.com". */
+  host: string;
+  screens: [FlagshipScreen, FlagshipScreen];
+  palette: {
+    /** Page background while this chapter is on screen. */
+    bg: string;
+    /** Accent for chips, counter, stat and the live-site button (dark text sits on it). */
+    accent: string;
+  };
 }
 
 /**
@@ -143,7 +174,7 @@ export interface SiteSettings {
   accentA?: string;
   /** Theme accent B hex (e.g. "#9333ea"). */
   accentB?: string;
-  /** Display-font option name (e.g. "Playfair"). */
+  /** Display-font option name (e.g. "Bricolage"). */
   fontName?: string;
   surface?: "glass" | "solid";
 }

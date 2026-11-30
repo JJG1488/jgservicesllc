@@ -71,7 +71,7 @@ export function Header() {
       <div className="wrap nav-inner">
         <Link href="/" className="brand" aria-label="JG Services LLC home">
           <BrandMark />
-          <span className="brand-word grad-text">JG Services LLC</span>
+          <span className="brand-word">JG Services LLC</span>
         </Link>
 
         <div className="nav-links desktop">
@@ -121,7 +121,7 @@ export function Header() {
         aria-label="Site menu"
       >
         <div className="nav-drawer-head">
-          <span className="brand-word grad-text">JG Services LLC</span>
+          <span className="brand-word">JG Services LLC</span>
           <button
             ref={closeBtnRef}
             type="button"

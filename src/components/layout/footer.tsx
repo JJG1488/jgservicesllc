@@ -37,7 +37,7 @@ export function Footer() {
           <div className="foot-col">
             <Link href="/" className="brand" style={{ marginBottom: "1rem" }}>
               <BrandMark />
-              <span className="brand-word grad-text">JG Services LLC</span>
+              <span className="brand-word">JG Services LLC</span>
             </Link>
             <p
               style={{

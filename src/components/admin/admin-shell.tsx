@@ -28,7 +28,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <aside className="admin-side surface" style={{ borderRadius: 0 }}>
           <Link href="/" className="brand">
             <BrandMark />
-            <span className="brand-word grad-text">JG Admin</span>
+            <span className="brand-word">JG Admin</span>
           </Link>
           <nav aria-label="Admin sections" className="contents">
             {NAV.map((item) => (

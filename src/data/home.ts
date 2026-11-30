@@ -1,21 +1,38 @@
-import type { HomeStat, Testimonial, TrustItem, WhyItem } from "@/types";
+import type { HomeStat, TrustItem, WhyItem } from "@/types";
 
-/** Hero trust chips. */
-export const trust: TrustItem[] = [
-  { value: "50+", label: "sites shipped" },
-  { value: "95+", label: "Lighthouse score" },
-  { value: "<2.8s", label: "avg load time" },
+/** Home "by the numbers" band. Every figure is checkable, not a vanity metric. */
+export const homeStats: HomeStat[] = [
+  { value: "6", label: "builds on this page, every one live on the web" },
+  { value: "1", label: "developer from first call to launch, no account managers" },
+  { value: "30", label: "days of free bug fixes after every launch" },
+  { value: "Wk 1", label: "scope, milestones and a fixed quote" },
 ];
 
-/** Count-up stat band. */
-export const stats: HomeStat[] = [
-  { value: 50, suffix: "+", label: "Websites delivered" },
-  { value: 100, suffix: "%", label: "Client satisfaction" },
-  { value: 2.8, prefix: "<", suffix: "s", label: "Average load time", decimals: 1 },
-  { value: 95, suffix: "+", label: "Lighthouse score" },
+/** Home trust list: factual signals in place of testimonials. */
+export const homeTrust: TrustItem[] = [
+  {
+    icon: "ext",
+    title: "Live URLs, not just screenshots",
+    desc: "All three flagship sites link to production. Open them on your own phone.",
+  },
+  {
+    icon: "code",
+    title: "You own the code",
+    desc: "Typed, tested and documented, and handed over at launch.",
+  },
+  {
+    icon: "chat",
+    title: "Direct line to the developer",
+    desc: "The person you call is the person writing the code.",
+  },
+  {
+    icon: "pin",
+    title: "Based in Michigan",
+    desc: "Local, reachable, and on Eastern time.",
+  },
 ];
 
-/** "Why us" cards. Icon names map to @/components/ui/icons. */
+/** "Why us" cards (services page). Icon names map to @/components/ui/icons. */
 export const why: WhyItem[] = [
   {
     icon: "tag",
@@ -49,9 +66,6 @@ export const why: WhyItem[] = [
   },
 ];
 
-export const testimonial: Testimonial = {
-  quote:
-    "James took a vague idea and turned it into a product our customers actually use every day. Fast, communicative, and the code was spotless when he handed it over.",
-  name: "A&M Construction",
-  role: "Owner, A&M Construction",
-};
+/** Secondary builds shown in the home "more in production" strip (Project ids).
+ *  Only list projects whose liveUrl actually loads: the page claims every build is live. */
+export const moreWorkIds = ["luxe-e-commerce", "a-and-m-construction", "cornerstone-plumbing-electric"];

@@ -26,7 +26,7 @@ export const siteConfig: SiteConfig = {
       { label: "Services", href: "/services" },
       { label: "Process", href: "/process" },
       { label: "Projects", href: "/projects" },
-      { label: "Why Us", href: "/#why" },
+      { label: "Why Us", href: "/services#why" },
     ],
     resources: [
       { label: "Start a Project", href: "/intake" },
