@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { MotionConfig } from "framer-motion";
-import { playfair, sora, jetbrainsMono, ephesis } from "@/lib/fonts";
+import { bricolage, jetbrainsMono, ephesis } from "@/lib/fonts";
 import { ScrollProvider } from "@/components/layout/scroll-provider";
 import { siteConfig } from "../../site.config";
 import "./globals.css";
@@ -29,7 +29,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${sora.variable} ${jetbrainsMono.variable} ${ephesis.variable}`}
+      className={`${bricolage.variable} ${jetbrainsMono.variable} ${ephesis.variable}`}
     >
       <body className="antialiased">
         {/* Jewel-tone backdrop + drifting aurora (decorative) */}

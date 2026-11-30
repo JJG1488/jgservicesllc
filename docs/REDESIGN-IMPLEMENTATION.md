@@ -26,7 +26,16 @@ queries; final reveal state is the no-JS default.
 
 ## Per-track deviations (deliberate, reviewed)
 
-**Home** — After the fidelity review, hero and closing CTA were restored to exact
+**Home (superseded 2026-11-29, v1.2.0)** — The prototype homepage was replaced by the
+"Device Stack" direction, chosen by the owner from four mobile-first mockups. It is a
+deliberate departure from the prototype: Bricolage Grotesque replaces Playfair/Sora
+site-wide; the terminal hero, bento, testimonial and "why" sections are gone from the
+home page (the why cards remain on /services, anchored `#why`). Components:
+`src/components/sections/home/{hero,phone-frame,client-marquee,flagship-chapters,more-work,home-info,contact-band,mobile-dock}.tsx`
++ `home.css`; content in `src/data/{flagships,home,projects}.ts`. The paragraph below
+describes the earlier, prototype-faithful home and is kept for history.
+
+**Home (v1.0.0)** — After the fidelity review, hero and closing CTA were restored to exact
 prototype copy: kicker "JG Services LLC · Web Development", primary "Start your
 project" → /#contact, ghost "See the work" → /#work; closing CTA is the prototype's
 "Ready to start your *project*?" band (id="contact") with phone + email buttons and
@@ -70,11 +79,12 @@ only real post. Prototype blog cards are placeholder copy — real posts pending
 prototype's `{n, title, tag, blurb, detail, points}`; ids are newly-authored
 kebab-case slugs (prototype data has none). Cornerstone got its real image
 (`cornerstone.png` exists here; the prototype's `null` predated the asset) —
-Greencare is the one true placeholder.
+Greencare was the one true placeholder (the project was removed 2026-11-30, FIX-022,
+because its domain no longer loads).
 
 ## Known not-done (requires owner action)
 
 See the manual-steps list delivered with the implementation (and CLAUDE.md):
 Supabase + RLS + auth for admin, calendar integration for /schedule, persistence
 for /intake and /contract submissions, RESEND_API_KEY for contact email,
-greencareprofessionals.png screenshot, real blog posts, testimonial confirmation.
+real blog posts, testimonial confirmation.

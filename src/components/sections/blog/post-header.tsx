@@ -14,7 +14,7 @@ function formatLongDate(date: string): string {
 }
 
 /* Post-page header: three-level breadcrumb (Home / Blog / post), category
-   kicker, Playfair title, and a mono meta line. Built on the same
+   kicker, display title, and a mono meta line. Built on the same
    .page-head/.breadcrumb classes as PageHeader, which only supports a
    single breadcrumb level. */
 export function PostHeader({ post }: { post: BlogPost }) {

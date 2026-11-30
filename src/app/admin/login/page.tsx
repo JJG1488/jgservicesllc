@@ -24,7 +24,7 @@ export default async function AdminLoginPage({
       <div className="surface w-full max-w-[380px] p-8">
         <div className="brand mb-6 flex items-center gap-[0.5rem]">
           <BrandMark />
-          <span className="brand-word grad-text">JG Admin</span>
+          <span className="brand-word">JG Admin</span>
         </div>
         <h1 className="display mb-[0.3rem] text-[1.5rem]">Sign in</h1>
         <p className="mb-6 text-[0.9rem] text-ink-300">

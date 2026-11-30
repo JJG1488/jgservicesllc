@@ -5,9 +5,11 @@ Context file for AI-assisted development on this repo. Read this before making c
 ## What this is
 
 The production website of **JG Services LLC** (James Gault — custom web development,
-e-commerce, SEO; Michigan, USA). Implements the **"Sapphire Atelier"** redesign: a
-dark glass / jewel-tone aesthetic (sapphire→amethyst gradient, Playfair Display
-headings, Ephesis wordmark, Sora UI font, JetBrains Mono labels).
+e-commerce, SEO; Michigan, USA). Implements the **"Sapphire Atelier"** redesign (dark
+glass / jewel-tone, sapphire→amethyst gradient) with the **"Device Stack"** type and
+homepage layer on top (2026-11, v1.2.0): Bricolage Grotesque everywhere (condensed
+800 for display), JetBrains Mono labels, and a mobile-first homepage whose
+centerpiece is three flagship builds shown as pinned-phone chapters.
 
 - **Stack:** Next.js 16 (App Router, Turbopack), TypeScript (strict), Tailwind CSS 4,
   framer-motion 12, Lenis smooth scroll, MDX blog. Deployed on Vercel. npm is the
@@ -42,9 +44,12 @@ npm run type-check   # tsc --noEmit
    ALL icons come from `src/components/ui/icons.tsx` (first-party stroke set).
    There is **no third-party icon library** — lucide-react was removed once its
    last usage migrated (FIX-005, FIX-012). Add new icons to the PATHS set.
-4. **Typography:** Playfair Display = display headings (`.display`), Sora = UI/body,
-   JetBrains Mono = kickers/chips/terminal (`.mono`, `.kicker`), Ephesis = the
-   "JG Services LLC" wordmark ONLY (`.script`).
+4. **Typography:** Bricolage Grotesque (variable, `opsz`+`wdth` axes) is the only
+   display/UI family. `.display` = `wdth` 75 / weight 800 / tight tracking; body =
+   `wdth` 100. JetBrains Mono = kickers/chips/terminal (`.mono`, `.kicker`). The
+   wordmark is `.brand-word` (Bricolage bold, plain ink) next to the rounded-square
+   `BrandMark`. Ephesis is ONLY the e-sign signature on `/contract` (`.script`, not
+   preloaded). Playfair Display and Sora were removed in v1.2.0 — don't reintroduce them.
 5. **Motion:** transform/opacity only; everything must respect
    `prefers-reduced-motion` (use `Reveal`/`CountUp` or framer-motion's
    `useReducedMotion`; CSS is gated globally). Final content state must render
@@ -61,20 +66,35 @@ npm run type-check   # tsc --noEmit
 
 ## Edge cases & gotchas
 
+- **Homepage = "Device Stack" (v1.2.0).** Flagship case studies live in
+  `src/data/flagships.ts` (linked to `projects.ts` by `projectId`); screenshots are real
+  390px mobile captures (2x, 780x1688) in `public/images/flagships/`. Re-capture them when
+  a client site changes (scroll first so fade-in sections are fully visible). Per-client
+  palette colors in that file are CLIENT data, passed as `--accent` — not JG brand color.
+  All home styles are `hx-`-prefixed in `src/components/sections/home/home.css` (the
+  design system already owns `.hero`, `.stat`, `.tile`, `.chip`, `.marquee`).
+- **Only showcase links that load.** The home page claims every build on it is live.
+  `moreWorkIds` in `src/data/home.ts` must only list projects whose `liveUrl` works —
+  check with curl before adding one.
+- **sr-only inside scroll strips:** `.sr-only` is `position:absolute`; inside a
+  horizontally scrolling list it escapes the clipping unless an ancestor is positioned,
+  and silently widens the page on phones (the home strip hit this — FIX-021).
+
 - **`docs/**` is design reference** — never lint, import from, or "fix" it. The
   prototype runs on browser globals and intentionally fails app lint rules.
 - **Route-group paths:** files under `(site)` import as `@/app/(site)/...` —
   the URL has no `(site)` segment but the filesystem path does (FIX-007).
-- **package.json `overrides`** pins `postcss ^8.5.10` inside Next's tree to clear
-  GHSA-qx2v-qp2m-jg93 (FIX-004), and `uuid ^11.1.1` to clear a firebase-admin
+- **package.json `overrides`** pins `postcss ^8.5.34` inside Next's tree (raised from
+  `^8.5.10` in FIX-023; originally for GHSA-qx2v-qp2m-jg93, FIX-004), and `uuid ^11.1.1` to clear a firebase-admin
   transitive advisory (FIX-018). Re-evaluate both on dependency upgrades; drop
   each once the upstream ships a patched version.
 - **Legacy palette is gone.** The pre-redesign navy-/electric-/amber-/slate-
   utilities and `--font-syne`/`--font-ibm-plex` aliases were fully purged
   (FIX-012). Never reintroduce them — use the ink/sapphire/amethyst tokens.
-- **`greencareprofessionals.png` does not exist** — the Greencare project renders
-  the gradient placeholder by design (`image: null` in `src/data/projects.ts`).
-  Drop the real screenshot into `public/images/` and update the data entry.
+- **Portfolio = only sites that load.** BrandForge AI (parked domain), Greencare
+  Professionals and A Family Venture Express (domains not resolving) were removed on
+  2026-11-30 (FIX-022). Before adding a project, curl its `liveUrl`. A project with no
+  screenshot still degrades to the gradient placeholder (`image: null`).
 - **Admin is REAL and auth-gated** (FIX-019, was mock pre-2026-06-29). The
   Inquiries view + dashboard read live Firestore via `firebase-admin` (server
   only — see `src/lib/inquiries.ts`); status changes write back. Auth is a single
@@ -161,3 +181,21 @@ npm run type-check   # tsc --noEmit
     `RESEND_API_KEY` was never set — pre-v1.1.0 production leads were dropped and
     are unrecoverable. **Manual step:** lock Firestore security rules to deny all
     client access. build/lint/type-check green; npm audit 0.
+- **v1.2.0 (2026-11-29)** — **"Device Stack" mobile-first homepage (FIX-021).**
+  - Chosen from four mockup directions. Home rebuilt around three flagship builds
+    (SAM.gov Hunter, Candace Calloway for State Rep, IslandView Association): a hero
+    fan of real phone screenshots under a condensed headline, a client marquee with a
+    pause control, and pinned-phone chapters that swap screens and recolor the page to
+    each client's palette. Then more work, stats, prices, process, trust, contact band,
+    and a thumb-reach dock on phones.
+  - Site-wide type swap to Bricolage Grotesque; round brand mark became a rounded tile;
+    wordmark no longer script. The three flagships were added to `projects.ts`. Old home
+    components (terminal hero, bento, testimonial, etc.) removed.
+  - Verified at 320–1440px incl. landscape phone; adversarial 4-dimension review applied.
+    build/lint/type-check green.
+  - 2026-11-30: npm audit back to 0 (FIX-023): Next 16.2.9 → 16.4.6 (critical
+    proxy/middleware-bypass advisory — this app's `/admin` gate is `src/proxy.ts`),
+    postcss override raised to `^8.5.34`, zod `^4.6.7`, transitive fixes via
+    `npm audit fix` (no `--force`, no majors).
+  - 2026-11-30: removed three projects whose domains no longer load (FIX-022);
+    portfolio is now six live sites.

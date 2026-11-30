@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 
-/* Gradient JG monogram. The gradient reads --accent-a/--accent-b so the
+/* Gradient JG monogram on a rounded-square tile. The gradient reads --accent-a/--accent-b so the
    mark re-themes with the site. useId keeps gradient ids unique when the
    mark renders more than once per page (header + footer). */
 export function BrandMark({ className = "brand-mark" }: { className?: string }) {
@@ -22,7 +22,7 @@ export function BrandMark({ className = "brand-mark" }: { className?: string }) 
           <stop offset="100%" stopColor="var(--accent-b)" />
         </linearGradient>
       </defs>
-      <circle cx="50" cy="50" r="48" fill={`url(#${gradId})`} />
+      <rect x="2" y="2" width="96" height="96" rx="28" fill={`url(#${gradId})`} />
       <path
         d="M 35 25 L 45 25 L 45 55 Q 45 65 35 65 Q 25 65 25 55 L 32 55 Q 32 58 35 58 Q 38 58 38 55 L 38 32 L 35 32 Z"
         fill="white"

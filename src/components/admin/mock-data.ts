@@ -20,6 +20,6 @@ export const MOCK_THEMES = [
 /* Display-font options resolve through the next/font CSS variables set
    on <html> (raw family names alone would miss the subsetted fonts). */
 export const MOCK_FONTS = [
-  { name: "Playfair", stack: 'var(--font-playfair), "Playfair Display", Georgia, serif' },
-  { name: "Sora", stack: 'var(--font-sora), "Sora", system-ui, sans-serif' },
+  { name: "Bricolage", stack: 'var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif' },
+  { name: "System sans", stack: 'system-ui, -apple-system, "Segoe UI", sans-serif' },
 ];

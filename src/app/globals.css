@@ -7,8 +7,8 @@
    canonical values live in design-system.css; keep these in sync. */
 @theme inline {
   /* Fonts (next/font variables are set on <html>) */
-  --font-display: var(--font-playfair);
-  --font-sans: var(--font-sora);
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-bricolage);
   --font-mono: var(--font-jetbrains);
   --font-script: var(--font-ephesis);
 
